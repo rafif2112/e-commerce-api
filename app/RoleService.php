@@ -35,7 +35,7 @@ class RoleService
     public function show(int $id)
     {
         try {
-            return role::findOrFail($id);
+            return role::find($id);
         } catch (Exception $th) {
             throw new Exception('Failed to load data: ' . $th->getMessage());
         }

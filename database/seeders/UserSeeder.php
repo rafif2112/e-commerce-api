@@ -34,5 +34,14 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('admin123'),
             ]
         );
+
+        User::firstOrCreate(
+            ['email' => 'customer2@gmail.com'],
+            [
+                'role_id' => $customerRole?->id,
+                'name' => 'Customer User 2',
+                'password' => Hash::make('admin123'),
+            ]
+        );
     }
 }

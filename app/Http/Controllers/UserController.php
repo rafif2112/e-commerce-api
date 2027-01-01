@@ -28,8 +28,9 @@ class UserController extends Controller
             , 200);
         } catch (\Throwable $th) {
             return response()->json([
-                'message' => 'failed to get user data' . $th->getMessage()
-            ], 400);
+                'message' => 'failed to get user data',
+                'error' => $th->getMessage(),
+            ], 500);
         }
     }
 
@@ -43,19 +44,20 @@ class UserController extends Controller
                 'name' => 'required|string|max:255',
                 'role_id' => 'required|integer|exists:roles,id',
                 'email' => 'required|email|unique:users',
-                'password' => 'required|string|min:8'
+                'password' => 'required|string|min:8',
             ]);
 
             $data = $this->userService->store($validated);
 
             return response()->json([
                 'message' => 'successfully created data',
-                'data' => $data
+                'data' => $data,
             ], 201);
         } catch (\Throwable $th) {
             return response()->json([
-                'message' => 'failed to create data' . $th->getMessage()
-            ], 400);
+                'message' => 'failed to create user data',
+                'error' => $th->getMessage(),
+            ], 500);
         }
     }
 
@@ -67,14 +69,21 @@ class UserController extends Controller
         try {
             $data = $this->userService->show($id);
 
+            if (!$data) {
+                return response()->json([
+                    'message' => 'User not found',
+                ], 404);
+            }
+
             return response()->json([
-                'message' => 'successfully retreived data',
-                'data' => $data
+                'message' => 'successfully retrieved data',
+                'data' => $data,
             ], 200);
         } catch (\Throwable $th) {
             return response()->json([
-                'message' => 'failed to get user data' . $th->getMessage()
-            ], 400);
+                'message' => 'failed to get user data',
+                'error' => $th->getMessage(),
+            ], 500);
         }
     }
 
@@ -87,20 +96,21 @@ class UserController extends Controller
             $validated = $request->validate([
                 'name' => 'nullable|string|max:255',
                 'role_id' => 'nullable|integer|exists:roles,id',
-                'email' => 'nullable|email|unique:users',
-                'password' => 'nullable|string|min:8'
+                'email' => 'nullable|email|unique:users,email,' . $id,
+                'password' => 'nullable|string|min:8',
             ]);
 
             $data = $this->userService->update($validated, $id);
-            
+
             return response()->json([
                 'message' => 'successfully updated data',
-                'data' => $data
+                'data' => $data,
             ], 200);
         } catch (\Throwable $th) {
             return response()->json([
-                'message' => 'failed to update user data' . $th->getMessage()
-            ], 400);
+                'message' => 'failed to update user data',
+                'error' => $th->getMessage(),
+            ], 500);
         }
     }
 
@@ -117,8 +127,9 @@ class UserController extends Controller
             ], 200);
         } catch (\Throwable $th) {
             return response()->json([
-                'message' => 'failed to delete user data: ' . $th->getMessage(),
-            ], 400);
+                'message' => 'failed to delete user data',
+                'error' => $th->getMessage(),
+            ], 500);
         }
     }
 }

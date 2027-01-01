@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\role;
 use App\Models\User;
 use Exception;
 use Illuminate\Support\Facades\Hash;
@@ -19,12 +20,14 @@ class AuthService
     public function register($param)
     {
         try {
-            $password = bcrypt($param->password);
+            $password = bcrypt($param['password']);
+
+            $roleId = role::where('name', 'customer')->value('id');
 
             $user = User::create([
-                'name' => $param->name,
-                'role_id' => 2,
-                'email' => $param->email,
+                'name' => $param['name'],
+                'role_id' => $roleId,
+                'email' => $param['email'],
                 'password' => $password
             ]);
 

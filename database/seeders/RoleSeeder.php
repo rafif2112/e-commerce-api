@@ -12,17 +12,44 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
+        $listPermission = [
+            // User
+            'user.index',
+            'user.show',
+            'user.store',
+            'user.update',
+            'user.destroy',
+
+            // Role
+            'role.index',
+            'role.show',
+            'role.store',
+            'role.update',
+            'role.destroy',
+
+            // Product
+            'product.store',
+            'product.update',
+            'product.destroy',
+
+            // Order
+            'order.index',
+            'order.show',
+            'order.store',
+            'order.update',
+            'order.destroy',
+            'order.viewAll',
+        ];
+
         $roles = [
             [
                 'name' => 'admin',
-                'permissions' => [
-                    'user.index', 'user.show', 'user.store', 'user.update', 'user.destroy', 'role.index', 'role.show', 'role.store', 'role.update', 'role.destroy', 'product.index', 'product.show', 'product.store', 'product.update', 'product.destroy', 'order.index', 'order.show', 'order.store', 'order.update', 'order.destroy',
-                ],
+                'permissions' => $listPermission,
             ],
             [
                 'name' => 'customer',
                 'permissions' => [
-                    'role.index', 'role.show', 'role.store', 'role.update', 'role.destroy', 'product.index', 'product.show', 'product.store', 'product.update', 'product.destroy', 'order.index', 'order.show', 'order.store', 'order.update', 'order.destroy',
+                    'order.index', 'order.show', 'order.store',
                 ],
             ],
         ];
